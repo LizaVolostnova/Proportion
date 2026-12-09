@@ -20,9 +20,10 @@ fun main() = application {
         title = "Fractal05-405-2026 | N_max = ${viewModel.currentNMax}",
     ) {
         val rSquared = 4.0
-        val fractal: AlgebraicFractal = remember { Mandelbrot(nMax, rSquared) }
-        val renderer = remember { FractalRenderer(fractal) }
-        val painter = remember { ComposableFractalPainter(renderer) }
+        //val fractal: AlgebraicFractal = remember { Mandelbrot(nMax, rSquared) }
+        val painter = remember(viewModel.currentNMax) {
+            ComposableFractalPainter(FractalRenderer(Mandelbrot(viewModel.currentNMax, rSquared)))
+        }
 
         MenuBar {
             Menu("Фрактал") {
