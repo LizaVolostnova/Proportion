@@ -108,12 +108,12 @@ class MainViewModel(
         val dxCrt = -(dxScr / plane.xDen)
         val dyCrt =  (dyScr / plane.yDen)
 
-        plane = plane.copy(
-            xMin = plane.xMin + dxCrt,
-            xMax = plane.xMax + dxCrt,
-            yMin = plane.yMin + dyCrt,
-            yMax = plane.yMax + dyCrt,
-        )
+        baseXMin += dxCrt
+        baseXMax += dxCrt
+        baseYMin += dyCrt
+        baseYMax += dyCrt
+
+        recomputePlane()
     }
 
     fun setDynamicIterations(enabled: Boolean) {
