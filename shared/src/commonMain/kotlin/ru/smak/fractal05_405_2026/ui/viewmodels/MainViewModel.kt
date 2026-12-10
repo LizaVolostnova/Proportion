@@ -49,6 +49,47 @@ class MainViewModel(
 
     private var panLastPoint: Offset? = null
 
+    private fun recomputePlane() {
+        val w = plane.width
+        val h = plane.height
+        if (w <= 0 || h <= 0) return
+
+        val targetRatio = w.toDouble() / h.toDouble()
+        val baseW = baseXMax - baseXMin
+        val baseH = baseYMax - baseYMin
+        val baseRatio = baseW / baseH
+
+        val nxMin: Double
+        val nxMax: Double
+        val nyMin: Double
+        val nyMax: Double
+
+        if (baseRatio > targetRatio) {
+            val newH = baseW / targetRatio
+            val extra = (newH - baseH) / 2.0
+            nxMin = baseXMin
+            nxMax = baseXMax
+            nyMin = baseYMin - extra
+            nyMax = baseYMax + extra
+        } else {
+            val newW = baseH * targetRatio
+            val extra = (newW - baseW) / 2.0
+            nxMin = baseXMin - extra
+            nxMax = baseXMax + extra
+            nyMin = baseYMin
+            nyMax = baseYMax
+        }
+
+        plane = plane.copy(
+            xMin = nxMin,
+            xMax = nxMax,
+            yMin = nyMin,
+            yMax = nyMax,
+            width = w,
+            height = h,
+        )
+    }
+
     fun startPan(point: Offset) {
         panLastPoint = point
     }
