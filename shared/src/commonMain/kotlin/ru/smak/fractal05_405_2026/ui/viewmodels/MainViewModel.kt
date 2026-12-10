@@ -15,13 +15,12 @@ import ru.smak.fractal05_405_2026.ui.rendering.Rect
 class MainViewModel(
     baseNMax: Int = 200,
 ) : ViewModel() {
+    private var baseXMin: Double = -2.0
+    private var baseXMax: Double = 1.0
+    private var baseYMin: Double = -1.0
+    private var baseYMax: Double = 1.0
     var plane: Plane by mutableStateOf(
-        Plane(
-            -2.0,
-            1.0,
-            -1.0,
-            1.0
-        )
+        Plane(baseXMin, baseXMax, baseYMin, baseYMax)
     )
 
     val currentRenderConfig: RenderConfig
