@@ -127,6 +127,7 @@ class MainViewModel(
     fun onCanvasSizeChange(size: IntSize) {
         if (size.width <= 0 || size.height <= 0) return
         plane = plane.copy(width = size.width, height = size.height)
+        recomputePlane()
     }
 
     fun addSelectionPoint(point: Offset) {
