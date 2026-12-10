@@ -141,8 +141,12 @@ class MainViewModel(
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
 
-            plane = plane.copy(xMin, xMax, yMin, yMax)
+            baseXMin = xMin
+            baseXMax = xMax
+            baseYMin = yMin
+            baseYMax = yMax
 
+            recomputePlane()
         }
 
         selectionRect = selectionRect.clear()
