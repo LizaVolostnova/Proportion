@@ -15,13 +15,13 @@ import ru.smak.fractal05_405_2026.ui.rendering.Rect
 class MainViewModel(
     baseNMax: Int = 200,
 ) : ViewModel() {
-    private var baseXMin: Double = -2.0
-    private var baseXMax: Double = 1.0
-    private var baseYMin: Double = -1.0
-    private var baseYMax: Double = 1.0
-    var plane: Plane by mutableStateOf(
-        Plane(baseXMin, baseXMax, baseYMin, baseYMax)
+    private var basePlane: Plane = Plane(
+        -2.0,
+        1.0,
+        -1.0,
+        1.0
     )
+    var plane: Plane by mutableStateOf(basePlane.copy())
 
     val currentRenderConfig: RenderConfig
         get() = RenderConfig(nMax = currentNMax)
@@ -66,11 +66,6 @@ class MainViewModel(
         // тянем изображение вправо (dxScr > 0) -> окно уезжает влево по x
         val dxCrt = -(dxScr / plane.xDen)
         val dyCrt =  (dyScr / plane.yDen)
-
-        baseXMin += dxCrt
-        baseXMax += dxCrt
-        baseYMin += dyCrt
-        baseYMax += dyCrt
     }
 
     fun setDynamicIterations(enabled: Boolean) {
@@ -96,11 +91,6 @@ class MainViewModel(
             val yMax = Converter.yScrToCrt(selectionRect.topLeft!!.y, plane)
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
-
-            baseXMin = xMin
-            baseXMax = xMax
-            baseYMin = yMin
-            baseYMax = yMax
         }
 
         selectionRect = selectionRect.clear()
