@@ -49,6 +49,10 @@ class MainViewModel(
 
     private var panLastPoint: Offset? = null
 
+    private fun updatePlane() {
+        plane = basePlane.recomputePlane(plane.width, plane.height)
+    }
+
     fun startPan(point: Offset) {
         panLastPoint = point
     }
@@ -66,6 +70,14 @@ class MainViewModel(
         // тянем изображение вправо (dxScr > 0) -> окно уезжает влево по x
         val dxCrt = -(dxScr / plane.xDen)
         val dyCrt =  (dyScr / plane.yDen)
+
+        basePlane = basePlane.copy(
+            xMin = basePlane.xMin + dxCrt,
+            xMax = basePlane.xMax + dxCrt,
+            yMin = basePlane.yMin + dyCrt,
+            yMax = basePlane.yMax + dyCrt,
+        )
+        updatePlane()
     }
 
     fun setDynamicIterations(enabled: Boolean) {
@@ -79,6 +91,7 @@ class MainViewModel(
     fun onCanvasSizeChange(size: IntSize) {
         if (size.width <= 0 || size.height <= 0) return
         plane = plane.copy(width = size.width, height = size.height)
+        updatePlane()
     }
 
     fun addSelectionPoint(point: Offset) {
@@ -91,6 +104,13 @@ class MainViewModel(
             val yMax = Converter.yScrToCrt(selectionRect.topLeft!!.y, plane)
             val xMax = Converter.xScrToCrt(selectionRect.bottomRight!!.x, plane)
             val yMin = Converter.yScrToCrt(selectionRect.bottomRight!!.y, plane)
+
+            basePlane = basePlane.copy(
+                xMin = xMin,
+                xMax = xMax,
+                yMin = yMin,
+                yMax = yMax)
+            updatePlane()
         }
 
         selectionRect = selectionRect.clear()
